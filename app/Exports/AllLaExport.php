@@ -4,14 +4,11 @@ namespace App\Exports;
 
 use App\Models\Constituency;
 use App\Models\LocalAuthority;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
+use Illuminate\Database\Eloquent\Builder;
 
-class AllLaExport implements FromQuery, WithHeadings, WithMapping
+class AllLaExport extends StreamedCsvExport
 {
-    public function query()
+    public function query(): Builder
     {
         return Constituency::query()
             ->with(['localAuthorities']);

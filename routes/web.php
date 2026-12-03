@@ -42,27 +42,27 @@ Route::get('/constituency/{constituency:gss_code}', function (Constituency $cons
     ->name('constituency');
 
 Route::get('/exports/constituency-with-highest-overlaps', function () {
-    return Excel::download(new ConstituencyWithHighestOverlapExport, 'constituencies+la-pcon23.csv');
+    return (new ConstituencyWithHighestOverlapExport)->download('constituencies+la-pcon23.csv');
 })
     ->name('exports.constituency-with-highest-overlaps');
 
 Route::get('/exports/all-la', function () {
-    return Excel::download(new AllLaExport, 'constituencies+la.csv');
+    return (new AllLaExport)->download('constituencies+la.csv');
 })
     ->name('exports.all-la');
 
 Route::get('/exports/all-pcon23', function () {
-    return Excel::download(new AllPcon23Export, 'constituencies+pcon23.csv');
+    return (new AllPcon23Export)->download('constituencies+pcon23.csv');
 })
     ->name('exports.all-pcon23');
 
 Route::get('/exports/constituency-with-all-overlaps', function () {
-    return Excel::download(new ConstituencyWithAllOverlapsExport, 'constituencies+all-overlaps.csv');
+    return (new ConstituencyWithAllOverlapsExport)->download('constituencies+all-overlaps.csv');
 })
     ->name('exports.constituency-with-all-overlaps');
 
 Route::get('/exports/constituency-towns', function () {
-    return Excel::download(new ConstituencyWithTowns, 'constituencies+towns.csv');
+    return (new ConstituencyWithTowns)->download('constituencies+towns.csv');
 })
     ->name('exports.constituency-towns');
 
@@ -72,12 +72,12 @@ Route::get('/exports/constituency-schools', function () {
     ->name('exports.constituency-schools');
 
 Route::get('/exports/constituency-hospitals', function () {
-    return Excel::download(new ConstituencyWithHospitals, 'constituencies+hospitals.csv');
+    return (new ConstituencyWithHospitals)->download('constituencies+hospitals.csv');
 })
 ->name('exports.constituency-hospitals');
 
 Route::get('/exports/constituency-dentists', function () {
-    return Excel::download(new ConstituencyWithDentists, 'constituencies+dentists.csv');
+    return (new ConstituencyWithDentists)->download('constituencies+dentists.csv');
 })
 ->name('exports.constituency-dentists');
 

@@ -3,14 +3,11 @@
 namespace App\Exports;
 
 use App\Models\Constituency;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
+use Illuminate\Database\Eloquent\Builder;
 
-class ConstituencyWithHighestOverlapExport implements FromQuery, WithMapping, WithHeadings
+class ConstituencyWithHighestOverlapExport extends StreamedCsvExport
 {
-    public function query()
+    public function query(): Builder
     {
         return Constituency::query()
             ->with(['localAuthorities', 'oldConstituencies']);
