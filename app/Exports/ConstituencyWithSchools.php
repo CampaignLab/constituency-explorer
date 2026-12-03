@@ -3,17 +3,15 @@
 namespace App\Exports;
 
 use App\Models\Constituency;
-use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\FromQuery;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
+use Illuminate\Database\Eloquent\Builder;
 
-class ConstituencyWithSchools implements FromQuery, WithMapping, WithHeadings
+class ConstituencyWithSchools extends StreamedCsvExport
 {
-    public function query()
+    public function query(): Builder
     {
         return Constituency::query()
             ->orderBy('name')
+            ->orderBy('id')
             ->with('schools');
     }
 
