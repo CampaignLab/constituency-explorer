@@ -67,7 +67,7 @@ Route::get('/exports/constituency-towns', function () {
     ->name('exports.constituency-towns');
 
 Route::get('/exports/constituency-schools', function () {
-    return Excel::download(new ConstituencyWithSchools, 'constituencies+schools.csv');
+    return (new ConstituencyWithSchools)->download('constituencies+schools.csv');
 })
     ->name('exports.constituency-schools');
 
